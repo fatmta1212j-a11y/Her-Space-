@@ -4,125 +4,696 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Her Space | مساحتك الخاصة</title>
+<meta name="theme-color" content="#f8effb">
+<title>Her Space | مساحتك للجمال والعناية</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#fff9fc;
-color:#654b59;
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --purple: #9273ad;
+  --light-purple: #eee5f4;
+  --pink: #f3dce9;
+  --brown: #765b53;
+  --cream: #fffaf7;
+  --text: #51444e;
+  --white: #ffffff;
 }
-header{
-background:#f5dce9;
-padding:25px 18px;
-text-align:center;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-header h1{
-margin:0;
-font-size:30px;
-color:#80566e;
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--cream);
+  color: var(--text);
 }
-header p{margin:10px 0 0}
-nav{
-display:flex;
-justify-content:center;
-gap:18px;
-padding:15px 5px;
-background:#fff;
-flex-wrap:wrap;
+
+header {
+  background: rgba(255,250,247,.96);
+  padding: 17px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #eee2eb;
 }
-nav a{
-color:#80566e;
-text-decoration:none;
-font-size:14px;
+
+.logo {
+  color: var(--purple);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
-.hero{
-text-align:center;
-padding:65px 20px;
-background:linear-gradient(#f9eaf1,#fff9fc);
+
+.logo span {
+  color: var(--brown);
 }
-.hero h2{font-size:28px}
-.hero p{line-height:2}
-.btn{
-display:inline-block;
-background:#b77e9c;
-color:white;
-padding:12px 25px;
-border-radius:25px;
-text-decoration:none;
-margin-top:12px;
+
+.menu {
+  display: flex;
+  gap: 18px;
 }
-section{padding:35px 20px;text-align:center}
-.cards{
-display:grid;
-grid-template-columns:1fr;
-gap:15px;
-max-width:650px;
-margin:auto;
+
+.menu a {
+  text-decoration: none;
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 600;
 }
-.card{
-background:white;
-padding:24px;
-border-radius:18px;
-box-shadow:0 3px 15px #eadce4;
+
+.hero {
+  margin: 25px auto;
+  width: 90%;
+  min-height: 330px;
+  border-radius: 28px;
+  padding: 45px 7%;
+  background: linear-gradient(120deg,#eee3f4,#f9e5ed,#f5e9df);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-.card h3{color:#a66f8d}
-footer{
-background:#f5dce9;
-text-align:center;
-padding:22px;
-margin-top:25px;
+
+.hero small {
+  color: var(--purple);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(30px,6vw,48px);
+  color: var(--brown);
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.hero p {
+  max-width: 480px;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.main-button {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 22px;
+  padding: 11px 25px;
+  background: var(--purple);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 14px;
+}
+
+.section {
+  padding: 35px 7%;
+}
+
+.section-title {
+  color: var(--brown);
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: #99868e;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px 15px;
+  border-radius: 20px;
+  border: 1px solid #f0e6ed;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: var(--brown);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: #96848d;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+footer {
+  background: #eee5f2;
+  padding: 28px 15px;
+  text-align: center;
+  color: var(--brown);
+  font-size: 13px;
+  line-height: 2;
+}
+
+@media(max-width:600px) {
+  .menu {
+    gap: 9px;
+  }
+  .menu a {
+    font-size: 10px;
+  }
+  .hero {
+    min-height: 290px;
+    padding: 30px 7%;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Her Space ♡</h1>
-<p>مساحتك الصغيرة التي تشبهك</p>
+  <div class="logo">Her <span>Space</span> ♡</div>
+  <nav class="menu">
+    <a href="#home">الرئيسية</a>
+    <a href="#categories">الأقسام</a>
+    <a href="#about">عن الموقع</a>
+  </nav>
 </header>
-<nav>
-<a href="#home">الرئيسية</a>
-<a href="#advice">نصائح</a>
-<a href="#confidence">الثقة بالنفس</a>
-<a href="#about">من نحن</a>
-</nav>
-<div class="hero" id="home">
-<h2>أهلًا بكِ في مساحتك الخاصة ♡</h2>
-<p>هنا تجدين الهدوء والإلهام والنصائح التي تساعدك على اكتشاف نفسك وتطويرها.</p>
-<a href="#advice" class="btn">اكتشفي مساحتك</a>
-</div>
-<section id="advice">
-<h2>مساحة من أجلك</h2>
-<div class="cards">
-<div class="card">
-<h3>🌷 العناية بالنفس</h3>
-<p>اهتمي بنفسك وامنحيها وقتًا من الراحة والاهتمام.</p>
-</div>
-<div class="card">
-<h3>♡ الثقة بالنفس</h3>
-<p>تذكري أن قيمتك لا تعتمد على آراء الآخرين.</p>
-</div>
-<div class="card">
-<h3>☁️ تطوير الذات</h3>
-<p>خطوات صغيرة كل يوم تصنع فرقًا كبيرًا.</p>
-</div>
-<div class="card">
-<h3>🎀 العلاقات والحدود</h3>
-<p>تعلمي كيف تعبّرين عن نفسك وتحافظين على حدودك.</p>
-</div>
-</div>
+
+<main>
+<section class="hero" id="home">
+  <small>YOUR BEAUTY SPACE ♡</small>
+  <h1>مساحتك الخاصة<br>للجمال والعناية</h1>
+  <p>
+    اكتشفي عالم العناية بالبشرة والمكياج،
+    وتعرّفي على المنتجات والمكونات
+    واختاري ما يناسب احتياجاتك.
+  </p>
+  <a class="main-button" href="#categories">اكتشفي عالمك ♡</a>
 </section>
-<section id="confidence">
-<h2>تذكير صغير لكِ</h2>
-<p>لا يلزم أن تكوني مثالية حتى تكوني فخورة بنفسك.</p>
+
+<section class="section" id="categories">
+  <h2 class="section-title">اكتشفي عالم Her Space</h2>
+  <p class="section-subtitle">
+    كل ما تحتاجينه للعناية بنفسك في مكان واحد
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🧴</div>
+      <h3>العناية بالبشرة</h3>
+      <p>تعرّفي على أنواع البشرة وخطوات العناية بها.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💄</div>
+      <h3>عالم المكياج</h3>
+      <p>اكتشفي أنواع المكياج واستخدامات المنتجات.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🫧</div>
+      <h3>العناية بالجسم</h3>
+      <p>معلومات ونصائح للعناية اليومية بالجسم.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎀</div>
+      <h3>العناية بالشعر</h3>
+      <p>تعرّفي على أنواع الشعر وطرق العناية به.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌷</div>
+      <h3>دليل المكونات</h3>
+      <p>افهمي مكونات المنتجات ووظيفة كل منها.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">✨</div>
+      <h3>اختباراتك الخاصة</h3>
+      <p>اكتشفي احتياجات بشرتك من خلال الاختبارات.</p>
+    </div>
+
+  </div>
 </section>
-<section id="about">
-<h2>عن Her Space</h2>
-<p>مساحة لطيفة للفتيات، تجمع بين الوعي والإلهام والتطوير.</p>
+
+<section class="section" id="about">
+  <h2 class="section-title">A little space for you ♡</h2>
+  <p class="section-subtitle">
+    مساحة للتعلّم واكتشاف ما يناسبك، بدون تعقيد أو مبالغة.
+  </p>
 </section>
+</main>
+
 <footer>
-Her Space ♡ — مساحة تشبهك
+  Her Space ♡<br>
+  Beauty, knowledge & self-care
 </footer>
+
+<section class="section" id="skincare">
+  <h2 class="section-title">♡ عالم العناية بالبشرة</h2>
+  <p class="section-subtitle">تعرّفي على بشرتك واحتياجاتها خطوة بخطوة</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🌸</div>
+      <h3>البشرة الجافة</h3>
+      <p>قد تشعرين بالشد أو الجفاف وتحتاج إلى ترطيب مناسب.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💧</div>
+      <h3>البشرة الدهنية</h3>
+      <p>تتميز بزيادة إفراز الدهون واللمعان، خصوصًا في منطقة الأنف والجبهة.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌷</div>
+      <h3>البشرة المختلطة</h3>
+      <p>قد تكون بعض المناطق دهنية وأخرى جافة أو عادية.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤍</div>
+      <h3>البشرة العادية</h3>
+      <p>تكون متوازنة نسبيًا من ناحية الدهون والجفاف.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🫧</div>
+      <h3>البشرة الحساسة</h3>
+      <p>قد تتفاعل بسهولة مع بعض المنتجات والعطور والمكونات.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">خطوات روتين البشرة</h2>
+  <p class="section-subtitle">روتين بسيط يمكنك البدء به</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">1️⃣</div>
+      <h3>الغسول</h3>
+      <p>يساعد على إزالة الأوساخ والدهون الزائدة بلطف.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">2️⃣</div>
+      <h3>المرطب</h3>
+      <p>يساعد على الحفاظ على رطوبة البشرة.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">3️⃣</div>
+      <h3>واقي الشمس</h3>
+      <p>يساعد على حماية البشرة من أشعة الشمس.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">دليل منتجات العناية</h2>
+  <p class="section-subtitle">ما وظيفة كل منتج؟</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>🧴 السيروم</h3>
+      <p>منتج مركز يحتوي على مكونات تستهدف احتياجات معينة للبشرة.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌿 التونر</h3>
+      <p>منتج إضافي قد يساعد على ترطيب البشرة أو تقديم عناية معينة حسب تركيبته.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧖🏻‍♀️ الماسك</h3>
+      <p>عناية إضافية تختلف فائدتها حسب نوع الماسك ومكوناته.</p>
+    </div>
+
+    <div class="card">
+      <h3>🫧 المقشر</h3>
+      <p>يساعد على إزالة الخلايا السطحية الميتة، لكن الإفراط فيه قد يسبب التهيج.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="makeup">
+  <h2 class="section-title">♡ عالم المكياج</h2>
+  <p class="section-subtitle">تعرّفي على منتجات المكياج واستخداماتها</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🪞</div>
+      <h3>البرايمر</h3>
+      <p>يُستخدم قبل كريم الأساس، وتختلف وظيفته حسب تركيبته؛ مثل الترطيب أو تقليل مظهر اللمعان.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤎</div>
+      <h3>كريم الأساس</h3>
+      <p>يوحّد مظهر لون البشرة، ويتوفر بتغطيات وتركيبات مختلفة.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">✨</div>
+      <h3>الكونسيلر</h3>
+      <p>يستخدم لتغطية بعض المناطق وتوحيد مظهرها.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌷</div>
+      <h3>البلاشر</h3>
+      <p>يضيف لونًا للخدود، ويتوفر كريميًا أو بودرة أو سائلًا.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👁️</div>
+      <h3>الماسكارا</h3>
+      <p>تساعد على إبراز الرموش، وتختلف حسب تأثيرها وتركيبتها.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💋</div>
+      <h3>الغلوس والروج</h3>
+      <p>منتجات للشفاه بلمسات لامعة أو كريمية أو مطفية.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🪄</div>
+      <h3>البودرة</h3>
+      <p>تساعد على تثبيت المكياج وتقليل اللمعان حسب نوعها.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>الفرش والإسفنج</h3>
+      <p>أدوات تساعد على توزيع ودمج مستحضرات المكياج.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">كيف تختارين منتج المكياج؟</h2>
+  <p class="section-subtitle">نقاط مهمة قبل شراء أي منتج</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>01 · نوع البشرة</h3>
+      <p>انتبهي إلى ما إذا كانت التركيبة مناسبة لاحتياجات بشرتك.</p>
+    </div>
+
+    <div class="card">
+      <h3>02 · التركيبة</h3>
+      <p>اختاري بين التركيبات السائلة والكريمية والبودرة حسب تفضيلك.</p>
+    </div>
+
+    <div class="card">
+      <h3>03 · المكونات</h3>
+      <p>راجعي قائمة المكونات إذا كان لديك تحسس معروف من مكون معين.</p>
+    </div>
+
+    <div class="card">
+      <h3>04 · إزالة المكياج</h3>
+      <p>احرصي على إزالة المكياج بلطف قبل النوم.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hair">
+  <h2 class="section-title">♡ عالم العناية بالشعر</h2>
+  <p class="section-subtitle">افهمي شعرك واكتشفي احتياجاته</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🌷</div>
+      <h3>الشعر الجاف</h3>
+      <p>قد يحتاج إلى ترطيب وعناية تقلل الجفاف والتقصف.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🫧</div>
+      <h3>الشعر الدهني</h3>
+      <p>قد يحتاج إلى تنظيف مناسب لفروة الرأس دون إفراط.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤍</div>
+      <h3>الشعر العادي</h3>
+      <p>تكون إفرازات فروة الرأس متوازنة نسبيًا.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎀</div>
+      <h3>الشعر المختلط</h3>
+      <p>قد تكون الفروة دهنية بينما الأطراف جافة.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="body">
+  <h2 class="section-title">♡ العناية بالجسم</h2>
+  <p class="section-subtitle">خطوات بسيطة للعناية اليومية</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">🧴</div>
+      <h3>لوشن الجسم</h3>
+      <p>يساعد على ترطيب البشرة، خاصة بعد الاستحمام.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🛁</div>
+      <h3>غسول الجسم</h3>
+      <p>يساعد على تنظيف البشرة واختيار اللطيف منه مهم.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🦶</div>
+      <h3>العناية باليدين والقدمين</h3>
+      <p>الترطيب المنتظم يساعد على تقليل الجفاف.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">☀️</div>
+      <h3>الحماية من الشمس</h3>
+      <p>استخدام واقي الشمس للمناطق المكشوفة يساعد على حمايتها.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="ingredients">
+  <h2 class="section-title">♡ موسوعة المكونات</h2>
+  <p class="section-subtitle">تعرّفي على المكونات الشائعة في منتجات العناية</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">💧</div>
+      <h3>Hyaluronic Acid</h3>
+      <p><b>حمض الهيالورونيك</b></p>
+      <p>يساعد على جذب الماء والحفاظ على ترطيب البشرة.</p>
+      <p>مناسب لكثير من أنواع البشرة حسب تركيبة المنتج.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌸</div>
+      <h3>Niacinamide</h3>
+      <p><b>النياسيناميد</b></p>
+      <p>شكل من فيتامين B3، يساعد في دعم حاجز البشرة وتحسين مظهرها.</p>
+      <p>قد لا يناسب الجميع إذا سبب تهيجًا.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤍</div>
+      <h3>Ceramides</h3>
+      <p><b>السيراميدات</b></p>
+      <p>دهون طبيعية تساعد على دعم حاجز البشرة والاحتفاظ بالرطوبة.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🍊</div>
+      <h3>Vitamin C</h3>
+      <p><b>فيتامين C</b></p>
+      <p>مضاد أكسدة يُستخدم في بعض المنتجات لتحسين مظهر تفاوت اللون.</p>
+      <p>قد يسبب تهيجًا لبعض أنواع البشرة.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌿</div>
+      <h3>Salicylic Acid</h3>
+      <p><b>حمض الساليسيليك</b></p>
+      <p>مكون يساعد على تقشير المسام، ويوجد في بعض منتجات البشرة المعرضة للحبوب.</p>
+      <p>الإفراط في استخدامه قد يسبب الجفاف والتهيج.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🫧</div>
+      <h3>Glycerin</h3>
+      <p><b>الجلسرين</b></p>
+      <p>مكون مرطب يساعد البشرة على الاحتفاظ بالماء.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌼</div>
+      <h3>Panthenol</h3>
+      <p><b>البانثينول</b></p>
+      <p>يساعد على ترطيب البشرة وتهدئتها.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">⚠️</div>
+      <h3>Fragrance</h3>
+      <p><b>العطور</b></p>
+      <p>قد تسبب تهيجًا أو تحسسًا لدى بعض الأشخاص، خصوصًا ذوي البشرة الحساسة.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">كيف تقرئين مكونات المنتج؟</h2>
+  <p class="section-subtitle">قبل شراء أي منتج، انتبهي لهذه الأمور</p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>01 · قائمة المكونات</h3>
+      <p>اقرئي قائمة Ingredients الموجودة على العبوة.</p>
+    </div>
+
+    <div class="card">
+      <h3>02 · الحساسية</h3>
+      <p>تجنبي المكونات التي تعرفين أنها تسبب لك تحسسًا.</p>
+    </div>
+
+    <div class="card">
+      <h3>03 · التركيبة الكاملة</h3>
+      <p>لا تحكمي على المنتج من مكون واحد فقط؛ فالتركيبة الكاملة مهمة.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skin-quiz">
+  <h2 class="section-title">♡ اكتشفي احتياجات بشرتك</h2>
+  <p class="section-subtitle">اختبار بسيط يساعدك على فهم بشرتك بشكل مبدئي</p>
+
+  <div class="card" style="max-width:600px;margin:auto;padding:25px">
+
+    <label><b>1. كيف تشعر بشرتك بعد غسل الوجه؟</b></label>
+    <select id="q1" style="width:100%;padding:13px;margin:12px 0 22px;border:1px solid #e8d9e8;border-radius:12px;font-family:inherit">
+      <option value="">اختاري إجابة</option>
+      <option value="dry">أشعر بالشد والجفاف</option>
+      <option value="oily">تظهر الدهون واللمعان</option>
+      <option value="mixed">الأنف دهني وباقي الوجه جاف أو عادي</option>
+      <option value="normal">أشعر أنها متوازنة</option>
+    </select>
+
+    <label><b>2. كيف تبدو بشرتك خلال اليوم؟</b></label>
+    <select id="q2" style="width:100%;padding:13px;margin:12px 0 22px;border:1px solid #e8d9e8;border-radius:12px;font-family:inherit">
+      <option value="">اختاري إجابة</option>
+      <option value="dry">جافة أو متقشرة</option>
+      <option value="oily">لامعة في معظم الوجه</option>
+      <option value="mixed">لامعة في منطقة الأنف والجبهة</option>
+      <option value="normal">متوازنة غالبًا</option>
+    </select>
+
+    <label><b>3. هل تتفاعل بشرتك بسهولة مع المنتجات؟</b></label>
+    <select id="q3" style="width:100%;padding:13px;margin:12px 0 22px;border:1px solid #e8d9e8;border-radius:12px;font-family:inherit">
+      <option value="">اختاري إجابة</option>
+      <option value="yes">نعم، أحيانًا أشعر بالتهيج</option>
+      <option value="no">لا، نادرًا ما تتفاعل</option>
+      <option value="unsure">لست متأكدة</option>
+    </select>
+
+    <button onclick="analyzeSkin()" style="width:100%;padding:14px;background:#9273ad;color:white;border:0;border-radius:25px;font-family:inherit;font-size:15px;cursor:pointer">
+      اكتشفي النتيجة ♡
+    </button>
+
+    <div id="quizResult" style="display:none;margin-top:22px;padding:20px;background:#f8eff8;border-radius:17px;line-height:2">
+    </div>
+
+  </div>
+</section>
+
+<script>
+function analyzeSkin() {
+  const a = document.getElementById('q1').value;
+  const b = document.getElementById('q2').value;
+  const c = document.getElementById('q3').value;
+  const result = document.getElementById('quizResult');
+
+  if (!a || !b || !c) {
+    alert('جاوبي عن جميع الأسئلة أولاً ♡');
+    return;
+  }
+
+  let type = 'normal';
+  const counts = {dry:0, oily:0, mixed:0, normal:0};
+
+  counts[a]++;
+  counts[b]++;
+
+  type = Object.keys(counts).reduce((x,y) =>
+    counts[x] >= counts[y] ? x : y
+  );
+
+  const details = {
+    dry: ['بشرة تميل للجفاف 🤍',
+      'اختاري غسولًا لطيفًا ومرطبًا مناسبًا، وابتعدي عن الإفراط في التقشير.'],
+    oily: ['بشرة تميل للدهنية 💧',
+      'اختاري منتجات لطيفة وخفيفة، ولا تهملي الترطيب.'],
+    mixed: ['بشرة مختلطة 🌷',
+      'قد تحتاج المناطق المختلفة إلى عناية مختلفة؛ استخدمي منتجات لطيفة ومتوازنة.'],
+    normal: ['بشرة متوازنة نسبيًا 🌸',
+      'حافظي على روتين بسيط يتضمن التنظيف والترطيب وواقي الشمس.']
+  };
+
+  const sensitivity = c === 'yes'
+    ? 'ذكرتِ أن بشرتك قد تتفاعل مع بعض المنتجات؛ اختاري المنتجات اللطيفة وتجنبي المكونات التي تسبب لك التهيج.'
+    : c === 'unsure'
+    ? 'راقبي تفاعل بشرتك عند تجربة منتج جديد.'
+    : 'استمري بمراقبة أي تغير في بشرتك عند استخدام منتجات جديدة.';
+
+  result.style.display = 'block';
+  result.innerHTML = `
+    <h3 style="color:#765b53;margin-bottom:10px">${details[type][0]}</h3>
+    <p>${details[type][1]}</p>
+    <hr style="border:0;border-top:1px solid #e4d4e7;margin:15px 0">
+    <p><b>ملاحظة عن الحساسية:</b></p>
+    <p>${sensitivity}</p>
+    <p style="margin-top:12px;font-size:12px;color:#9273ad">
+      هذه نتيجة إرشادية وليست تشخيصًا طبيًا، وقد تختلف طبيعة البشرة حسب الظروف والوقت.
+    </p>
+  `;
+
+  result.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+
 </body>
 </html>
