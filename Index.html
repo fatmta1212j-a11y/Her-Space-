@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f0e8">
+<title>Smurf Coffee</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f7f0e8;color:#574033;
+ font-family:Arial,sans-serif;padding-bottom:85px;
+}
+header{
+ padding:20px;display:flex;justify-content:space-between;
+ align-items:center;background:#f7f0e8;position:sticky;top:0;z-index:5;
+}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:bold}
+.menu{border:0;background:#ead8ca;padding:10px 14px;border-radius:12px;font-size:20px}
+main{padding:16px;max-width:650px;margin:auto}
+.welcome{font-size:14px;color:#a77b64}
+h1{font-family:Georgia,serif;font-size:34px;margin:10px 0}
+.hero{
+ background:#e8d4c5;border-radius:22px;overflow:hidden;
+ margin:20px 0;animation:fade .7s ease;
+}
+.hero img{width:100%;height:220px;object-fit:cover}
+.hero div{padding:18px}
+.hero h2{margin:0 0 8px;font-family:Georgia,serif}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{
+ background:#fffaf5;border-radius:17px;overflow:hidden;
+ cursor:pointer;transition:.25s;
+}
+.card:active{transform:scale(.96)}
+.card img{width:100%;height:125px;object-fit:cover}
+.card div{padding:12px}
+.card h3{font-size:15px;margin:0 0 7px}
+.card p{font-size:12px;color:#987b68;margin:0}
+nav{
+ position:fixed;bottom:0;left:0;right:0;background:#fffaf5;
+ display:flex;justify-content:space-around;padding:12px 5px;
+ border-top:1px solid #ead8ca;z-index:10
+}
+nav button{border:0;background:none;color:#947765;font-size:12px}
+nav button span{display:block;font-size:21px;margin-bottom:4px}
+nav button.active{color:#a76e69;font-weight:bold}
+.drawer{
+ position:fixed;inset:0;background:#0005;z-index:20;
+ visibility:hidden;opacity:0;transition:.3s
+}
+.drawer.open{visibility:visible;opacity:1}
+.panel{
+ background:#fffaf5;width:78%;max-width:300px;height:100%;
+ padding:25px;transform:translateX(100%);transition:.3s
+}
+.drawer.open .panel{transform:translateX(0)}
+.panel button{display:block;width:100%;text-align:right;padding:17px;
+ border:0;border-bottom:1px solid #eee0d5;background:none;color:#574033;font-size:16px}
+.page{display:none;animation:fade .4s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+footer{text-align:center;padding:25px;color:#a78b78;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <button class="menu" onclick="toggleMenu()">☰</button>
+ <div class="logo">Smurf Coffee ☕</div>
+ <div>♡</div>
+</header>
+
+<div class="drawer" id="drawer" onclick="toggleMenu()">
+ <div class="panel" onclick="event.stopPropagation()">
+  <h2>Smurf Coffee</h2>
+  <p>رحلتك في عالم القهوة 🤎</p>
+  <button onclick="go('home')">الرئيسية</button>
+  <button onclick="go('beans')">عالم البن</button>
+  <button onclick="go('methods')">طرق التحضير</button>
+  <button onclick="go('drinks')">المشروبات</button>
+  <button onclick="go('quiz')">اختبر معلوماتك</button>
+ </div>
+</div>
+
+<main>
+<section id="home" class="page active">
+ <p class="welcome">A little coffee, a lot of love.</p>
+ <h1>أهلًا بكِ في عالم القهوة</h1>
+ <p>اكتشفي، تعلّمي، وتذوقي القهوة بطريقة مختلفة.</p>
+ <div class="hero">
+  <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900" alt="Coffee">
+  <div><h2>حكاية تبدأ بفنجان</h2>
+  <p>كل حبة قهوة لها قصة، تعالي نكتشفها معًا.</p></div>
+ </div>
+ <div class="section-title"><h2>اكتشفي المجلة</h2></div>
+ <div class="cards">
+  <article class="card" onclick="go('beans')">
+   <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500">
+   <div><h3>عالم البن</h3><p>من الحبة إلى الفنجان</p></div>
+  </article>
+  <article class="card" onclick="go('methods')">
+   <img src="https://images.unsplash.com/photo-1514066558159-fc8c737ef259?w=500">
+   <div><h3>طرق التحضير</h3><p>اصنعي قهوتك بنفسك</p></div>
+  </article>
+  <article class="card" onclick="go('drinks')">
+   <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500">
+   <div><h3>دليل المشروبات</h3><p>اكتشفي نكهات جديدة</p></div>
+  </article>
+  <article class="card" onclick="go('quiz')">
+   <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500">
+   <div><h3>اختبري نفسك</h3><p>هل أنتِ خبيرة قهوة؟</p></div>
+  </article>
+ </div>
+</section>
+
+<section id="beans" class="page">
+ <h1>عالم البن</h1>
+ <div class="hero"><img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=900"><div><h2>رحلة حبة البن</h2><p>تعرّفي على أشهر أنواع البن واختلاف نكهاتها.</p></div></div>
+ <h2>أشهر الأنواع</h2>
+ <p>أرابيكا: معروفة بتنوع نكهاتها وروائحها.</p>
+ <p>روبوستا: غالبًا أكثر مرارة واحتواءً على الكافيين.</p>
+ </section>
+
+<section id="methods" class="page">
+ <h1>طرق التحضير</h1>
+ <div class="hero"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=900"><div><h2>فن تحضير القهوة</h2><p>من V60 إلى الإسبريسو، لكل طريقة حكاية.</p></div></div>
+ <h2>V60</h2><p>طريقة تحضير تعتمد على صب الماء تدريجيًا على البن المطحون باستخدام أداة ترشيح.</p>
+ <h2>French Press</h2><p>طريقة غمر البن بالماء ثم فصله باستخدام المكبس.</p>
+ </section>
+
+<section id="drinks" class="page">
+ <h1>دليل المشروبات</h1>
+ <div class="cards">
+ <article class="card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"><div><h3>لاتيه</h3><p>إسبريسو وحليب مبخر</p></div></article>
+ <article class="card"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=500"><div><h3>كابتشينو</h3><p>إسبريسو وحليب ورغوة</p></div></article>
+ <article class="card"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500"><div><h3>أمريكانو</h3><p>إسبريسو وماء ساخن</p></div></article>
+ <article class="card"><img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=500"><div><h3>آيس لاتيه</h3><p>إسبريسو وحليب وثلج</p></div></article>
+ </div>
+</section>
+
+<section id="quiz" class="page">
+ <h1>اختبري معلوماتك ☕</h1>
+ <div class="hero"><div>
+ <h2>سؤال القهوة</h2>
+ <p>أي نوع من البن يشتهر غالبًا بتنوع نكهاته؟</p>
+ <button onclick="answer(true)">أرابيكا</button>
+ <button onclick="answer(false)">روبوستا</button>
+ <p id="result"></p>
+ </div></div>
+</section>
+<footer>Smurf Coffee · Made with love ♡</footer>
+</main>
+
+<nav>
+ <button class="active" onclick="go('home',this)"><span>⌂</span>الرئيسية</button>
+ <button onclick="go('beans',this)"><span>☕</span>اكتشفي</button>
+ <button onclick="go('methods',this)"><span>♧</span>التحضير</button>
+ <button onclick="go('quiz',this)"><span>♡</span>اختبري نفسك</button>
+</nav>
+
+<script>
+function toggleMenu(){
+ document.getElementById('drawer').classList.toggle('open');
+}
+function go(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('drawer').classList.remove('open');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function answer(correct){
+ document.getElementById('result').textContent=
+ correct?'إجابة صحيحة! أحسنتِ 🤎':'مو تمام، الإجابة هي أرابيكا. جربي مرة ثانية!';
+}
+</script>
+</body>
+</html>
